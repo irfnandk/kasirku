@@ -1024,6 +1024,12 @@
 
     function formatDateTime(iso) {
       const d = new Date(iso);
+      if (isNaN(d.getTime())) return '-';
+      const dateStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      return `${dateStr} ${timeStr}`;
+    }
+
     // Gunakan kode karakter agar bebas masalah escape backslash (\n, \r, \d, \s)
     const NL = String.fromCharCode(10);
     const CR = String.fromCharCode(13);
