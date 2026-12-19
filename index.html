@@ -547,18 +547,22 @@
 
     .receipt-paper {
       background: #ffffff;
-      color: #000000;
+      color: #27272a;
       padding: 14px 12px;
       font-family: var(--font-mono);
       font-size: 11px;
       line-height: 1.4;
+      filter: grayscale(100%);
+    }
+    .receipt-paper img,
+    .receipt-paper svg {
+      filter: grayscale(100%) contrast(1.06);
     }
     .receipt-58mm { width: 224px; font-size: 10px; }
     .receipt-80mm { width: 306px; font-size: 11px; }
     .receipt-a5 { width: 100%; max-width: 560px; font-family: var(--font-sans); font-size: 12px; padding: 22px; }
     .r-row { display: flex; justify-content: space-between; gap: 8px; }
-    .r-dash { border-top: 1px dashed #334155; margin: 7px 0; }
-
+    .r-dash { border-top: 1px dashed #71717a; margin: 7px 0; }
     .download-bar {
       padding: 12px 16px;
       background: #ffffff;
@@ -854,25 +858,30 @@
     }
 
     // Native Canvas 2D Vector Renderer for IA Printing Logo (Zero CORS Taint!)
-    function drawNativeVectorLogo(ctx, boxX, boxY, boxW, boxH) {
+    function drawNativeVectorLogo(ctx, boxX, boxY, boxW, boxH, grayscale = false) {
       const vw = 680;
       const vh = 265;
       const s = Math.min(boxW / vw, boxH / vh);
       const ox = boxX + (boxW - vw * s) / 2;
       const oy = boxY + (boxH - vh * s) / 2;
 
+      const cCyan = grayscale ? '#71717a' : '#00aeef';
+      const cMagenta = grayscale ? '#52525b' : '#ec008c';
+      const cYellow = grayscale ? '#a1a1aa' : '#fff200';
+      const cDark = grayscale ? '#27272a' : '#18181b';
+
       ctx.save();
       ctx.translate(ox, oy);
       ctx.scale(s, s);
 
       // 4 CMYK Pixel Squares (Top-Left)
-      ctx.fillStyle = '#00aeef'; ctx.fillRect(78, 34, 22, 22);
-      ctx.fillStyle = '#ec008c'; ctx.fillRect(54, 54, 22, 22);
-      ctx.fillStyle = '#fff200'; ctx.fillRect(37, 79, 17, 17);
-      ctx.fillStyle = '#18181b'; ctx.fillRect(55, 99, 14, 14);
+      ctx.fillStyle = cCyan; ctx.fillRect(78, 34, 22, 22);
+      ctx.fillStyle = cMagenta; ctx.fillRect(54, 54, 22, 22);
+      ctx.fillStyle = cYellow; ctx.fillRect(37, 79, 17, 17);
+      ctx.fillStyle = cDark; ctx.fillRect(55, 99, 14, 14);
 
       // Stylized Bold Black 'i' Stem
-      ctx.fillStyle = '#18181b';
+      ctx.fillStyle = cDark;
       ctx.beginPath();
       ctx.moveTo(77, 83);
       ctx.bezierCurveTo(77, 69, 89, 60, 105, 60);
@@ -898,7 +907,7 @@
       ctx.fill();
 
       // 3 Sweeping Cyan, Magenta & Yellow Ink Ribbons
-      ctx.fillStyle = '#00aeef';
+      ctx.fillStyle = cCyan;
       ctx.beginPath();
       ctx.moveTo(88, 208);
       ctx.bezierCurveTo(142, 164, 198, 140, 274, 139);
@@ -907,7 +916,7 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = '#ec008c';
+      ctx.fillStyle = cMagenta;
       ctx.beginPath();
       ctx.moveTo(96, 209);
       ctx.bezierCurveTo(154, 174, 210, 159, 290, 162);
@@ -916,7 +925,7 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = '#fff200';
+      ctx.fillStyle = cYellow;
       ctx.beginPath();
       ctx.moveTo(104, 210);
       ctx.bezierCurveTo(166, 184, 222, 178, 300, 185);
@@ -926,7 +935,7 @@
       ctx.fill();
 
       // Typography: IA PRINTING
-      ctx.fillStyle = '#18181b';
+      ctx.fillStyle = cDark;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.font = 'italic 900 88px "Arial Black", Impact, sans-serif';
@@ -937,16 +946,16 @@
       // 4-Quadrant CMYK Registration Crosshair Target (Right)
       ctx.save();
       ctx.translate(612, 85);
-      ctx.fillStyle = '#00aeef';
+      ctx.fillStyle = cCyan;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 32, Math.PI, Math.PI * 1.5); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#ec008c';
+      ctx.fillStyle = cMagenta;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 32, Math.PI * 1.5, Math.PI * 2); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#18181b';
+      ctx.fillStyle = cDark;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 32, Math.PI * 0.5, Math.PI); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fff200';
+      ctx.fillStyle = cYellow;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 32, 0, Math.PI * 0.5); ctx.closePath(); ctx.fill();
 
-      ctx.strokeStyle = '#18181b';
+      ctx.strokeStyle = cDark;
       ctx.lineWidth = 4.5;
       ctx.beginPath(); ctx.arc(0, 0, 39, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-54, 0); ctx.lineTo(54, 0); ctx.stroke();
@@ -954,7 +963,7 @@
       ctx.restore();
 
       // Tagline: DIGITAL PRINTING • FOTO COPY • DESAIN
-      ctx.fillStyle = '#18181b';
+      ctx.fillStyle = cDark;
       ctx.font = 'italic 700 18.5px Arial, Helvetica, sans-serif';
       ctx.fillText('DIGITAL PRINTING • FOTO COPY • DESAIN', 214, 227);
 
@@ -967,45 +976,60 @@
         ctx.closePath();
         ctx.fill();
       };
-      drawPoly([[214, 237], [402, 237], [400, 243], [212, 243]], '#18181b');
-      drawPoly([[402, 237], [492, 237], [490, 243], [400, 243]], '#00aeef');
-      drawPoly([[492, 237], [582, 237], [580, 243], [490, 243]], '#ec008c');
-      drawPoly([[582, 237], [672, 237], [670, 243], [580, 243]], '#fff200');
+      drawPoly([[214, 237], [402, 237], [400, 243], [212, 243]], cDark);
+      drawPoly([[402, 237], [492, 237], [490, 243], [400, 243]], cCyan);
+      drawPoly([[492, 237], [582, 237], [580, 243], [490, 243]], cMagenta);
+      drawPoly([[582, 237], [672, 237], [670, 243], [580, 243]], cYellow);
 
       ctx.restore();
     }
 
     // =========================================================================
-    // B. SAFE STORAGE & UTILITIES
+    // B. CONSTANTS, SAFE STORAGE & UTILITY HELPERS
     // =========================================================================
-    const safeStorage = (function () {
-      let mem = {};
-      let ok = false;
+    const STORAGE_KEY = 'ia_printing_pos_v2_state';
+    const NL = String.fromCharCode(10);
+    const CR = String.fromCharCode(13);
+    const IS_IFRAME_PREVIEW = (function () {
       try {
-        const k = '__ia_printing_v7_test__';
-        window.localStorage.setItem(k, '1');
-        window.localStorage.removeItem(k);
-        ok = true;
-      } catch (e) { ok = false; }
-      return {
-        getItem(k) {
-          if (ok) { try { return window.localStorage.getItem(k); } catch (e) {} }
-          return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
-        },
-        setItem(k, v) {
-          if (ok) { try { window.localStorage.setItem(k, v); return; } catch (e) {} }
-          mem[k] = String(v);
-        }
-      };
+        return window.self !== window.top;
+      } catch (e) {
+        return true;
+      }
     })();
 
-    const STORAGE_KEY = 'ia_printing_pos_digital_v7';
-    const IS_IFRAME_PREVIEW = (function () {
-      try { return window.self !== window.top; } catch (e) { return true; }
-    })();
+    const memoryStore = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      },
+      setItem(key, value) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, value);
+            return;
+          }
+        } catch (e) {}
+        memoryStore[key] = String(value);
+      },
+      removeItem(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.removeItem(key);
+            return;
+          }
+        } catch (e) {}
+        delete memoryStore[key];
+      }
+    };
 
     function esc(str) {
-      return String(str == null ? '' : str)
+      return String(str === null || str === undefined ? '' : str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1015,56 +1039,75 @@
 
     function formatRp(num) {
       const n = Math.round(Number(num) || 0);
-      return 'Rp ' + n.toLocaleString('id-ID');
+      const sign = n < 0 ? '-' : '';
+      return `${sign}Rp ${Math.abs(n).toLocaleString('id-ID')}`;
     }
 
-    function formatDateISO(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    function formatDateISO(dateInput) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput || Date.now());
+      if (isNaN(d.getTime())) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
     function formatDateTime(iso) {
+      if (!iso) return '-';
       const d = new Date(iso);
-      if (isNaN(d.getTime())) return '-';
-      const dateStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-      const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      return `${dateStr} ${timeStr}`;
+      if (isNaN(d.getTime())) return String(iso);
+      const datePart = d.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      const timePart = d.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      return `${datePart} ${timePart}`;
     }
 
-    // Gunakan kode karakter agar bebas masalah escape backslash (\n, \r, \d, \s)
-    const NL = String.fromCharCode(10);
-    const CR = String.fromCharCode(13);
-
-    function normalizeWaPhone(raw) {
-      const digits = String(raw || '').replace(/[^0-9]/g, '');
+    function normalizeWaPhone(phone) {
+      let digits = String(phone || '').replace(/[^0-9]/g, '');
       if (!digits) return '6282337193803';
-      if (digits.startsWith('0')) return '62' + digits.slice(1);
-      if (digits.startsWith('8')) return '62' + digits;
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      else if (digits.startsWith('8')) digits = '62' + digits;
       return digits;
     }
 
-    function showToast(msg, type = 'default') {
-      const box = document.getElementById('toast-container');
-      if (!box) return;
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
       const el = document.createElement('div');
       el.className = `toast ${type}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => { el.remove(); }, 3400);
+      el.textContent = String(message || '');
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 3200);
     }
 
-    function copyToClipboard(text, msg = 'Teks berhasil disalin!') {
+    function copyToClipboard(text, successMsg = 'Teks berhasil disalin!') {
       try {
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = String(text || '');
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
-        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(msg, 'success');
-      } catch (e) {
-        showToast('Gagal menyalin teks.', 'error');
+        if (ok) {
+          showToast(successMsg, 'success');
+        } else {
+          showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
       }
     }
 
@@ -2195,7 +2238,7 @@
       }
     }
 
-    function drawHeaderLogoSafeOnCanvas(ctx, x, y, targetW, targetH, onComplete) {
+    function drawHeaderLogoSafeOnCanvas(ctx, x, y, targetW, targetH, onComplete, grayscale = false) {
       const customSrc = (appState && appState.settings && appState.settings.logoSrc) ? appState.settings.logoSrc : '';
       // If user uploaded a base64 data:image logo, verify on an offscreen canvas so main canvas NEVER taints
       if (customSrc && customSrc.startsWith('data:image/')) {
@@ -2211,20 +2254,40 @@
             const ratio = Math.min(targetW / img.width, targetH / img.height);
             const w = img.width * ratio;
             const h = img.height * ratio;
-            ctx.drawImage(img, x + (targetW - w) / 2, y + (targetH - h) / 2, w, h);
+            if (grayscale) {
+              // Konversi piksel-ke-piksel agar 100% full abu-abu di semua browser (termasuk Safari/WebView)
+              const offC = document.createElement('canvas');
+              offC.width = Math.max(1, Math.round(w * 2));
+              offC.height = Math.max(1, Math.round(h * 2));
+              const offCtx = offC.getContext('2d');
+              offCtx.drawImage(img, 0, 0, offC.width, offC.height);
+              const imgData = offCtx.getImageData(0, 0, offC.width, offC.height);
+              const d = imgData.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const lum = Math.round(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114);
+                const mapped = lum < 30 ? 39 : lum;
+                d[i] = mapped;
+                d[i + 1] = mapped;
+                d[i + 2] = mapped;
+              }
+              offCtx.putImageData(imgData, 0, 0);
+              ctx.drawImage(offC, x + (targetW - w) / 2, y + (targetH - h) / 2, w, h);
+            } else {
+              ctx.drawImage(img, x + (targetW - w) / 2, y + (targetH - h) / 2, w, h);
+            }
           } catch (err) {
-            drawNativeVectorLogo(ctx, x, y, targetW, targetH);
+            drawNativeVectorLogo(ctx, x, y, targetW, targetH, grayscale);
           }
           if (onComplete) onComplete();
         };
         img.onerror = function () {
-          drawNativeVectorLogo(ctx, x, y, targetW, targetH);
+          drawNativeVectorLogo(ctx, x, y, targetW, targetH, grayscale);
           if (onComplete) onComplete();
         };
         img.src = customSrc;
       } else {
         // Default: Draw crisp native Canvas 2D vector IA Printing logo (100% untainted)
-        drawNativeVectorLogo(ctx, x, y, targetW, targetH);
+        drawNativeVectorLogo(ctx, x, y, targetW, targetH, grayscale);
         if (onComplete) onComplete();
       }
     }
@@ -2265,8 +2328,8 @@
 
       const footerLines = String(s.footerNote || '').split(CR).join('').split(NL);
       const logicalH = isA5
-        ? (295 + itemsHeight + (tx.discountAmount > 0 ? 22 : 0) + (sisa > 0 ? 22 : 0) + footerLines.length * 16 + 90)
-        : (275 + itemsHeight + (tx.discountAmount > 0 ? 20 : 0) + (tx.changeAmount > 0 ? 20 : 0) + (sisa > 0 ? 22 : 0) + footerLines.length * 16 + 34);
+        ? (308 + itemsHeight + (tx.discountAmount > 0 ? 22 : 0) + (sisa > 0 ? 22 : 0) + footerLines.length * 16 + 100)
+        : (290 + itemsHeight + (tx.discountAmount > 0 ? 20 : 0) + (tx.changeAmount > 0 ? 20 : 0) + (sisa > 0 ? 22 : 0) + footerLines.length * 16 + 52);
 
       canvas.width = logicalW * scale;
       canvas.height = logicalH * scale;
@@ -2278,16 +2341,16 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, logicalW, logicalH);
 
-      // Bilah aksen CMYK di bagian atas struk digital
+      // Bilah aksen full abu-abu di bagian atas struk digital (tanpa warna)
       const segW = logicalW / 4;
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, segW, 6);
-      ctx.fillStyle = '#00aeef'; ctx.fillRect(segW, 0, segW, 6);
-      ctx.fillStyle = '#ec008c'; ctx.fillRect(segW * 2, 0, segW, 6);
-      ctx.fillStyle = '#fff200'; ctx.fillRect(segW * 3, 0, segW, 6);
+      ctx.fillStyle = '#27272a'; ctx.fillRect(0, 0, segW, 6);
+      ctx.fillStyle = '#52525b'; ctx.fillRect(segW, 0, segW, 6);
+      ctx.fillStyle = '#71717a'; ctx.fillRect(segW * 2, 0, segW, 6);
+      ctx.fillStyle = '#a1a1aa'; ctx.fillRect(segW * 3, 0, segW, 6);
 
       const drawDash = (yPos) => {
         ctx.save();
-        ctx.strokeStyle = '#94a3b8';
+        ctx.strokeStyle = '#a1a1aa';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
@@ -2297,7 +2360,7 @@
         ctx.restore();
       };
 
-      const drawRow = (leftText, rightText, yPos, fontStr, leftColor = '#0f172a', rightColor = '#0f172a') => {
+      const drawRow = (leftText, rightText, yPos, fontStr, leftColor = '#27272a', rightColor = '#27272a') => {
         ctx.font = fontStr;
         ctx.fillStyle = leftColor;
         ctx.textAlign = 'left';
@@ -2311,21 +2374,21 @@
 
       if (isA5) {
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#27272a';
         ctx.font = '800 18px sans-serif';
         ctx.fillText('NOTA TRANSAKSI RESMI', logicalW - pad, y + 20);
 
-        ctx.fillStyle = '#0284c7';
+        ctx.fillStyle = '#3f3f46';
         ctx.font = '800 14px monospace';
         ctx.fillText(tx.invoiceNo, logicalW - pad, y + 40);
 
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#52525b';
         ctx.font = '600 11px sans-serif';
         ctx.fillText(`Tanggal: ${formatDateTime(tx.createdAt)}`, logicalW - pad, y + 57);
         ctx.fillText(`WA Layanan: ${s.phoneDisplay}`, logicalW - pad, y + 72);
 
         y += 88;
-        ctx.strokeStyle = '#0f172a';
+        ctx.strokeStyle = '#52525b';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(pad, y);
@@ -2333,14 +2396,17 @@
         ctx.stroke();
         y += 20;
 
-        drawRow(`Pelanggan: ${tx.customerName}`, `Metode Bayar: ${tx.paymentMethod}`, y, '700 12px sans-serif');
+        // Keterangan LUNAS / BELUM LUNAS (DP) hanya diletakkan di bawah nama petugas
+        drawRow(`Pelanggan: ${tx.customerName}`, `Metode Bayar: ${tx.paymentMethod}`, y, '700 12px sans-serif', '#27272a', '#27272a');
         y += 18;
-        drawRow(`Kasir Bertugas: ${cashierDisplay}`, `Status: ${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}`, y, '700 12px sans-serif', '#0f172a', isPaid ? '#059669' : '#d97706');
+        drawRow(`Kasir Bertugas: ${cashierDisplay}`, '', y, '700 12px sans-serif', '#27272a', '#27272a');
+        y += 18;
+        drawRow(`Status: ${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}`, '', y, '800 12px sans-serif', '#3f3f46', '#3f3f46');
         y += 16;
 
-        ctx.fillStyle = '#f1f5f9';
+        ctx.fillStyle = '#e4e4e7';
         ctx.fillRect(pad, y, contentW, 26);
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#27272a';
         ctx.font = '800 11px sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText('DESKRIPSI LAYANAN (A4–F4)', pad + 8, y + 17);
@@ -2353,7 +2419,7 @@
         itemLayouts.forEach(({ it, titleLines, noteLines, blockH }) => {
           let lineY = y;
           ctx.font = '700 12px sans-serif';
-          ctx.fillStyle = '#0f172a';
+          ctx.fillStyle = '#27272a';
           ctx.textAlign = 'left';
           titleLines.forEach(ln => {
             ctx.fillText(ln, pad + 6, lineY);
@@ -2361,7 +2427,7 @@
           });
           if (noteLines.length) {
             ctx.font = 'italic 11px sans-serif';
-            ctx.fillStyle = '#64748b';
+            ctx.fillStyle = '#71717a';
             noteLines.forEach(ln => {
               ctx.fillText(ln, pad + 6, lineY);
               lineY += 14;
@@ -2369,15 +2435,16 @@
           }
 
           ctx.font = '600 12px monospace';
-          ctx.fillStyle = '#0f172a';
+          ctx.fillStyle = '#3f3f46';
           ctx.textAlign = 'right';
           ctx.fillText(`${it.qty} ${it.unit}`, pad + contentW * 0.66, y);
           ctx.fillText(formatRp(it.unitPrice), pad + contentW * 0.82, y);
           ctx.font = '800 12px monospace';
+          ctx.fillStyle = '#27272a';
           ctx.fillText(formatRp(it.qty * it.unitPrice), logicalW - pad - 6, y);
 
           y += blockH;
-          ctx.strokeStyle = '#e2e8f0';
+          ctx.strokeStyle = '#d4d4d8';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(pad, y - 10);
@@ -2386,55 +2453,48 @@
         });
 
         y += 8;
-        drawRow('Subtotal', formatRp(tx.subtotal), y, '600 12px monospace', '#475569', '#0f172a');
+        drawRow('Subtotal', formatRp(tx.subtotal), y, '600 12px monospace', '#52525b', '#27272a');
         y += 20;
         if (tx.discountAmount > 0) {
-          drawRow('Diskon', `- ${formatRp(tx.discountAmount)}`, y, '600 12px monospace', '#e11d48', '#e11d48');
+          drawRow('Diskon', `- ${formatRp(tx.discountAmount)}`, y, '600 12px monospace', '#52525b', '#52525b');
           y += 20;
         }
-        drawRow('TOTAL TAGIHAN', formatRp(tx.total), y, '800 16px monospace', '#0f172a', '#0284c7');
+        drawRow('TOTAL TAGIHAN', formatRp(tx.total), y, '800 16px monospace', '#27272a', '#27272a');
         y += 22;
-        drawRow(`Terbayar (${tx.paymentMethod})`, formatRp(tx.paidAmount), y, '700 12px monospace', '#334155', '#059669');
+        drawRow(`Terbayar (${tx.paymentMethod})`, formatRp(tx.paidAmount), y, '700 12px monospace', '#52525b', '#3f3f46');
         y += 20;
         if (sisa > 0) {
-          drawRow('SISA TAGIHAN (DP)', formatRp(sisa), y, '800 13px monospace', '#d97706', '#d97706');
+          drawRow('SISA TAGIHAN (DP)', formatRp(sisa), y, '800 13px monospace', '#3f3f46', '#3f3f46');
           y += 22;
         }
 
-        y += 6;
-        ctx.strokeStyle = isPaid ? '#059669' : '#d97706';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(pad, y, 165, 30);
-        ctx.fillStyle = isPaid ? '#059669' : '#d97706';
-        ctx.font = '800 13px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(isPaid ? 'STATUS: LUNAS' : 'BELUM LUNAS (DP)', pad + 82.5, y + 20);
-
-        y += 52;
-        ctx.fillStyle = '#334155';
+        // Kotak stempel status di bagian bawah dihapus agar keterangan hanya di bawah nama petugas
+        y += 28;
+        ctx.fillStyle = '#3f3f46';
         ctx.font = '600 11px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('Penerima / Pelanggan', pad + 90, y);
         ctx.fillText(`Hormat Kami, ${s.storeName}`, logicalW - pad - 105, y);
         y += 46;
         ctx.font = '800 11px sans-serif';
+        ctx.fillStyle = '#27272a';
         ctx.fillText('( ................................ )', pad + 90, y);
         ctx.fillText(`( ${cashierDisplay} )`, logicalW - pad - 105, y);
 
         y += 24;
         ctx.textAlign = 'left';
         ctx.font = '600 10px sans-serif';
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#71717a';
         footerLines.forEach(fl => {
           ctx.fillText(fl, pad, y);
           y += 14;
         });
 
-        drawHeaderLogoSafeOnCanvas(ctx, pad, 14, 210, 76, () => updateDigitalReceiptImgPreview(canvas));
+        drawHeaderLogoSafeOnCanvas(ctx, pad, 14, 210, 76, () => updateDigitalReceiptImgPreview(canvas), true);
       } else {
         y += 74;
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#52525b';
         ctx.font = `600 ${baseFont - 1}px sans-serif`;
         ctx.fillText(s.address, logicalW / 2, y);
         y += 15;
@@ -2446,13 +2506,16 @@
 
         const metaFont = `600 ${baseFont - 1}px monospace`;
         const metaBold = `800 ${baseFont - 1}px monospace`;
-        drawRow('No. Nota:', tx.invoiceNo, y, metaBold);
+        drawRow('No. Nota:', tx.invoiceNo, y, metaBold, '#27272a', '#27272a');
         y += 16;
-        drawRow('Waktu:', formatDateTime(tx.createdAt), y, metaFont);
+        drawRow('Waktu:', formatDateTime(tx.createdAt), y, metaFont, '#3f3f46', '#3f3f46');
         y += 16;
-        drawRow('Pelanggan:', tx.customerName, y, metaFont);
+        drawRow('Pelanggan:', tx.customerName, y, metaFont, '#3f3f46', '#27272a');
         y += 16;
-        drawRow('Kasir:', cashierDisplay, y, metaBold, '#0f172a', '#0284c7');
+        drawRow('Kasir:', cashierDisplay, y, metaBold, '#27272a', '#27272a');
+        y += 16;
+        // Keterangan LUNAS / BELUM LUNAS (DP) hanya diletakkan di bawah nama petugas
+        drawRow('Status:', isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)', y, metaBold, '#27272a', '#3f3f46');
         y += 12;
 
         drawDash(y);
@@ -2460,7 +2523,7 @@
 
         itemLayouts.forEach(({ it, titleLines, noteLines }) => {
           ctx.textAlign = 'left';
-          ctx.fillStyle = '#0f172a';
+          ctx.fillStyle = '#27272a';
           ctx.font = `700 ${baseFont}px sans-serif`;
           titleLines.forEach(ln => {
             ctx.fillText(ln, pad, y);
@@ -2468,62 +2531,52 @@
           });
           if (noteLines.length) {
             ctx.font = `italic ${baseFont - 1}px sans-serif`;
-            ctx.fillStyle = '#475569';
+            ctx.fillStyle = '#71717a';
             noteLines.forEach(ln => {
               ctx.fillText(ln, pad, y);
               y += 14;
             });
           }
-          drawRow(`${it.qty} ${it.unit} x ${formatRp(it.unitPrice)}`, formatRp(it.qty * it.unitPrice), y, `600 ${baseFont - 1}px monospace`, '#334155', '#0f172a');
+          drawRow(`${it.qty} ${it.unit} x ${formatRp(it.unitPrice)}`, formatRp(it.qty * it.unitPrice), y, `600 ${baseFont - 1}px monospace`, '#52525b', '#27272a');
           y += 19;
         });
 
         drawDash(y - 4);
         y += 14;
 
-        drawRow('Subtotal', formatRp(tx.subtotal), y, metaFont);
+        drawRow('Subtotal', formatRp(tx.subtotal), y, metaFont, '#52525b', '#27272a');
         y += 17;
         if (tx.discountAmount > 0) {
-          drawRow('Diskon', `- ${formatRp(tx.discountAmount)}`, y, metaFont, '#e11d48', '#e11d48');
+          drawRow('Diskon', `- ${formatRp(tx.discountAmount)}`, y, metaFont, '#52525b', '#52525b');
           y += 17;
         }
-        drawRow('TOTAL', formatRp(tx.total), y, `800 ${baseFont + 3}px monospace`, '#0f172a', '#0284c7');
+        drawRow('TOTAL', formatRp(tx.total), y, `800 ${baseFont + 3}px monospace`, '#27272a', '#27272a');
         y += 20;
-        drawRow(`Bayar (${tx.paymentMethod})`, formatRp(tx.paidAmount), y, metaFont);
+        drawRow(`Bayar (${tx.paymentMethod})`, formatRp(tx.paidAmount), y, metaFont, '#3f3f46', '#27272a');
         y += 17;
         if (tx.changeAmount > 0) {
-          drawRow('Kembalian', formatRp(tx.changeAmount), y, metaFont);
+          drawRow('Kembalian', formatRp(tx.changeAmount), y, metaFont, '#52525b', '#27272a');
           y += 17;
         }
         if (sisa > 0) {
-          drawRow('SISA TAGIHAN (DP)', formatRp(sisa), y, metaBold, '#d97706', '#d97706');
+          drawRow('SISA TAGIHAN (DP)', formatRp(sisa), y, metaBold, '#3f3f46', '#3f3f46');
           y += 18;
         }
 
-        y += 4;
-        ctx.fillStyle = isPaid ? '#ecfdf5' : '#fffbeb';
-        ctx.fillRect(pad, y, contentW, 24);
-        ctx.strokeStyle = isPaid ? '#059669' : '#d97706';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(pad, y, contentW, 24);
-        ctx.fillStyle = isPaid ? '#047857' : '#b45309';
-        ctx.font = `800 ${baseFont}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText(isPaid ? 'STATUS: LUNAS' : 'STATUS: BELUM LUNAS (DP)', logicalW / 2, y + 16);
-        y += 34;
-
+        // Kotak status di bagian bawah dihapus agar keterangan hanya di bawah nama petugas
+        y += 2;
         drawDash(y);
         y += 16;
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#71717a';
         ctx.font = `600 ${baseFont - 1}px sans-serif`;
         footerLines.forEach(fl => {
           ctx.fillText(fl, logicalW / 2, y);
           y += 15;
         });
 
-        drawHeaderLogoSafeOnCanvas(ctx, pad + 16, 12, contentW - 32, 66, () => updateDigitalReceiptImgPreview(canvas));
+        drawHeaderLogoSafeOnCanvas(ctx, pad + 16, 12, contentW - 32, 66, () => updateDigitalReceiptImgPreview(canvas), true);
       }
     }
 
@@ -2649,58 +2702,58 @@
 
       if (ui.receiptFormat === 'a5') {
         node.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:2px solid #52525b; padding-bottom:10px; margin-bottom:10px;">
             <div style="width:190px;">${renderBrandLogoHTML(68)}</div>
-            <div style="text-align:right; font-size:11px;">
-              <div style="font-weight:800; font-size:15px;">NOTA TRANSAKSI RESMI</div>
-              <div class="mono" style="font-weight:800; color:#0284c7; font-size:13px;">${esc(tx.invoiceNo)}</div>
+            <div style="text-align:right; font-size:11px; color:#52525b;">
+              <div style="font-weight:800; font-size:15px; color:#27272a;">NOTA TRANSAKSI RESMI</div>
+              <div class="mono" style="font-weight:800; color:#3f3f46; font-size:13px;">${esc(tx.invoiceNo)}</div>
               <div>Tanggal: ${formatDateTime(tx.createdAt)}</div>
               <div>WA Toko: ${esc(s.phoneDisplay)}</div>
             </div>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#27272a;">
             <div>
               <div><strong>Pelanggan:</strong> ${esc(tx.customerName)}</div>
               <div><strong>Kasir Bertugas:</strong> ${esc(cashierDisplay)}</div>
+              <div><strong>Status:</strong> <strong>${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}</strong></div>
             </div>
             <div style="text-align:right;">
               <div><strong>Metode:</strong> ${esc(tx.paymentMethod)}</div>
-              <div><strong>Status:</strong> <strong>${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}</strong></div>
             </div>
           </div>
-          <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:11px;">
+          <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:11px; color:#27272a;">
             <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="border:1px solid #cbd5e1; padding:6px;">Ukuran</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Deskripsi Layanan</th>
-                <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">Qty</th>
-                <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">Harga</th>
-                <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">Subtotal</th>
+              <tr style="background:#e4e4e7;">
+                <th style="border:1px solid #d4d4d8; padding:6px; color:#27272a;">Ukuran</th>
+                <th style="border:1px solid #d4d4d8; padding:6px; color:#27272a;">Deskripsi Layanan</th>
+                <th style="border:1px solid #d4d4d8; padding:6px; text-align:right; color:#27272a;">Qty</th>
+                <th style="border:1px solid #d4d4d8; padding:6px; text-align:right; color:#27272a;">Harga</th>
+                <th style="border:1px solid #d4d4d8; padding:6px; text-align:right; color:#27272a;">Subtotal</th>
               </tr>
             </thead>
             <tbody>
               ${(tx.items || []).map(it => `
                 <tr>
-                  <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${esc(it.paperSize)}</td>
-                  <td style="border:1px solid #cbd5e1; padding:6px;">${esc(it.name)}${it.note ? `<div style="font-size:10px; color:#475569;">${esc(it.note)}</div>` : ''}</td>
-                  <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;" class="mono">${it.qty} ${esc(it.unit)}</td>
-                  <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;" class="mono">${formatRp(it.unitPrice)}</td>
-                  <td style="border:1px solid #cbd5e1; padding:6px; text-align:right; font-weight:700;" class="mono">${formatRp(it.qty * it.unitPrice)}</td>
+                  <td style="border:1px solid #d4d4d8; padding:6px; font-weight:700;">${esc(it.paperSize)}</td>
+                  <td style="border:1px solid #d4d4d8; padding:6px;">${esc(it.name)}${it.note ? `<div style="font-size:10px; color:#71717a;">${esc(it.note)}</div>` : ''}</td>
+                  <td style="border:1px solid #d4d4d8; padding:6px; text-align:right;" class="mono">${it.qty} ${esc(it.unit)}</td>
+                  <td style="border:1px solid #d4d4d8; padding:6px; text-align:right;" class="mono">${formatRp(it.unitPrice)}</td>
+                  <td style="border:1px solid #d4d4d8; padding:6px; text-align:right; font-weight:700;" class="mono">${formatRp(it.qty * it.unitPrice)}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
-          <div style="display:flex; justify-content:space-between; margin-top:12px;">
-            <div style="font-size:11px; max-width:260px; white-space:pre-line;">${esc(s.footerNote)}</div>
+          <div style="display:flex; justify-content:space-between; margin-top:12px; color:#27272a;">
+            <div style="font-size:11px; max-width:260px; white-space:pre-line; color:#71717a;">${esc(s.footerNote)}</div>
             <div style="min-width:210px; font-size:12px;">
               <div class="r-row"><span>Subtotal:</span><span class="mono">${formatRp(tx.subtotal)}</span></div>
-              ${tx.discountAmount > 0 ? `<div class="r-row"><span>Diskon:</span><span class="mono">- ${formatRp(tx.discountAmount)}</span></div>` : ''}
-              <div class="r-row" style="font-weight:800; font-size:14px; border-top:1px solid #0f172a; padding-top:4px;"><span>TOTAL:</span><span class="mono">${formatRp(tx.total)}</span></div>
+              ${tx.discountAmount > 0 ? `<div class="r-row" style="color:#52525b;"><span>Diskon:</span><span class="mono">- ${formatRp(tx.discountAmount)}</span></div>` : ''}
+              <div class="r-row" style="font-weight:800; font-size:14px; border-top:1px solid #52525b; padding-top:4px;"><span>TOTAL:</span><span class="mono">${formatRp(tx.total)}</span></div>
               <div class="r-row"><span>Terbayar:</span><span class="mono">${formatRp(tx.paidAmount)}</span></div>
-              ${sisa > 0 ? `<div class="r-row" style="font-weight:800;"><span>SISA TAGIHAN:</span><span class="mono">${formatRp(sisa)}</span></div>` : ''}
+              ${sisa > 0 ? `<div class="r-row" style="font-weight:800; color:#3f3f46;"><span>SISA TAGIHAN:</span><span class="mono">${formatRp(sisa)}</span></div>` : ''}
             </div>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-top:24px; text-align:center; font-size:11px;">
+          <div style="display:flex; justify-content:space-between; margin-top:24px; text-align:center; font-size:11px; color:#3f3f46;">
             <div style="width:165px;">Penerima / Pelanggan<br><br><br>( ............................ )</div>
             <div style="width:185px;">Hormat Kami, ${esc(s.storeName)}<br><br><br><strong>( ${esc(cashierDisplay)} )</strong></div>
           </div>
@@ -2710,7 +2763,7 @@
 
       node.innerHTML = `
         <div style="width:80%; margin:0 auto 4px;">${renderBrandLogoHTML(58)}</div>
-        <div style="text-align:center; margin-bottom:6px; font-size:10px;">
+        <div style="text-align:center; margin-bottom:6px; font-size:10px; color:#52525b;">
           <div>${esc(s.address)}</div>
           <div>WA: ${esc(s.phoneDisplay)}</div>
         </div>
@@ -2719,11 +2772,12 @@
         <div class="r-row"><span>Waktu:</span><span>${formatDateTime(tx.createdAt)}</span></div>
         <div class="r-row"><span>Plg:</span><span>${esc(tx.customerName)}</span></div>
         <div class="r-row"><span>Kasir:</span><strong>${esc(cashierDisplay)}</strong></div>
+        <div class="r-row"><span>Status:</span><strong>${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}</strong></div>
         <div class="r-dash"></div>
         ${(tx.items || []).map(it => `
           <div style="margin-bottom:4px;">
             <div style="font-weight:700;">[${esc(it.paperSize)}] ${esc(it.name)}</div>
-            ${it.note ? `<div style="font-size:9px;">(${esc(it.note)})</div>` : ''}
+            ${it.note ? `<div style="font-size:9px; color:#71717a;">(${esc(it.note)})</div>` : ''}
             <div class="r-row">
               <span>${it.qty} ${esc(it.unit)} x ${formatRp(it.unitPrice)}</span>
               <span>${formatRp(it.qty * it.unitPrice)}</span>
@@ -2732,20 +2786,20 @@
         `).join('')}
         <div class="r-dash"></div>
         <div class="r-row"><span>Subtotal</span><span>${formatRp(tx.subtotal)}</span></div>
-        ${tx.discountAmount > 0 ? `<div class="r-row"><span>Diskon</span><span>- ${formatRp(tx.discountAmount)}</span></div>` : ''}
+        ${tx.discountAmount > 0 ? `<div class="r-row" style="color:#52525b;"><span>Diskon</span><span>- ${formatRp(tx.discountAmount)}</span></div>` : ''}
         <div class="r-row" style="font-weight:800; font-size:12px;"><span>TOTAL</span><span>${formatRp(tx.total)}</span></div>
         <div class="r-row"><span>Bayar (${esc(tx.paymentMethod)})</span><span>${formatRp(tx.paidAmount)}</span></div>
         ${tx.changeAmount > 0 ? `<div class="r-row"><span>Kembalian</span><span>${formatRp(tx.changeAmount)}</span></div>` : ''}
-        ${sisa > 0 ? `<div class="r-row" style="font-weight:800;"><span>SISA TAGIHAN (DP)</span><span>${formatRp(sisa)}</span></div>` : ''}
-        <div class="r-row"><span>Status:</span><strong>${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}</strong></div>
+        ${sisa > 0 ? `<div class="r-row" style="font-weight:800; color:#3f3f46;"><span>SISA TAGIHAN (DP)</span><span>${formatRp(sisa)}</span></div>` : ''}
         <div class="r-dash"></div>
-        <div style="text-align:center; white-space:pre-line; font-size:10px;">${esc(s.footerNote)}</div>
+        <div style="text-align:center; white-space:pre-line; font-size:10px; color:#71717a;">${esc(s.footerNote)}</div>
       `;
     }
 
     function buildReceiptWaText(tx) {
       const s = appState.settings;
       const sisa = Math.max(0, tx.total - tx.paidAmount);
+      const isPaid = tx.paymentStatus === 'Lunas' || sisa === 0;
       const cashierDisplay = tx.cashierFull || (tx.cashierName ? `${tx.cashierName} (${tx.cashierLabel || ''})` : 'Kasir');
       return [
         `*STRUK DIGITAL — ${s.storeName.toUpperCase()}*`,
@@ -2754,12 +2808,13 @@
         `Waktu: ${formatDateTime(tx.createdAt)}`,
         `Pelanggan: ${tx.customerName}`,
         `Kasir: *${cashierDisplay}*`,
+        `Status: *${isPaid ? 'LUNAS' : 'BELUM LUNAS (DP)'}*`,
         `--------------------------------`,
         ...(tx.items || []).map(it => `• [${it.paperSize}] ${it.name}${NL}  ${it.qty} ${it.unit} × ${formatRp(it.unitPrice)} = ${formatRp(it.qty * it.unitPrice)}`),
         `--------------------------------`,
         `Total Tagihan: *${formatRp(tx.total)}*`,
         `Terbayar (${tx.paymentMethod}): ${formatRp(tx.paidAmount)}`,
-        sisa > 0 ? `Sisa Tagihan (DP): *${formatRp(sisa)}*` : `Status: *LUNAS*`,
+        ...(sisa > 0 ? [`Sisa Tagihan (DP): *${formatRp(sisa)}*`] : []),
         `WA Toko: ${s.phoneDisplay}`
       ].join(NL);
     }
